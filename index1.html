@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select God Image</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+    select {
+      padding: 8px;
+      font-size: 16px;
+    }
+    img {
+      margin-top: 20px;
+      width: 250px;
+      height: auto;
+      display: none; /* Default ga image kanapadadu */
+    }
+  </style>
+</head>
+<body>
+  <h2>Select God</h2>
+  <select id="godSelect" onchange="showImage()">
+    <option value="">--Select--</option>
+    <option value="ganesh">Ganesh</option>
+    <option value="vishnu">Vishnu</option>
+  </select>
+
+  <div>
+    <img id="ganesh" src="ganesh.png" alt="Ganesh Image">
+    <img id="vishnu" src="vishnu.png" alt="Vishnu Image">
+  </div>
+
+  <script>
+    function showImage() {
+      // anni images hide cheyyali
+      document.getElementById("ganesh").style.display = "none";
+      document.getElementById("vishnu").style.display = "none";
+
+      // dropdown lo select chesina value
+      var selectedGod = document.getElementById("godSelect").value;
+
+      if (selectedGod) {
+        document.getElementById(selectedGod).style.display = "block";
+      }
+    }
+  </script>
+</body>
+</html>

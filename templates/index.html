@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>God Japam App</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>🙏 God Japam 🙏</h1>
+
+    <label for="deity">Select God:</label>
+    <select id="deity">
+      <option value="shiva">Lord Shiva</option>
+      <option value="ganesha">Lord Ganesha</option>
+      <option value="vishnu">Lord Vishnu</option>
+    </select>
+
+    <!--God image-->
+    <div id="image-box">
+     <img id="deity-image" src="{{ url_for('static', filename='images/vishnu.jpg,static/images/Ganesh.jpg,static/images/shiva.jpg') }}" alt="God Image" height="220"/>
+    </div>
+
+    <div id="mantra-box">
+      <p id="mantra">🕉 Om Namah Shivaya 🕉</p>
+    </div>
+
+    <label for="goal">Repetition Goal:</label>
+    <input type="number" id="goal" placeholder="Enter count (e.g. 108)" />
+
+    <div class="counter">
+      <h2 id="count">0</h2>
+    </div>
+
+    <div class="buttons">
+      <button onclick="startJapam()">Start</button>
+      <button onclick="pauseJapam()">Pause</button>
+      <button onclick="resetJapam()">Reset</button>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
